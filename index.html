@@ -6,8 +6,6 @@
   <title>Board Assessment Management</title>
   <meta name="turnstile-sitekey" content="">
   <link rel="icon" type="image/svg+xml" href="./static/BoardAM_Icon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
   <style>
     /* ════════════════════════════════════════════
        BoardAM — light alternatives: shared base.
@@ -430,9 +428,9 @@
     /* ── DIRECTION 3 · BOARDROOM ──
        White pages with full-bleed BAM navy bands. Serif headings, light blue as the highlight. */
     :root {
-      --font-display: 'Source Serif 4', Georgia, serif;
-      --font-body: 'Public Sans', system-ui, sans-serif;
-      --font-quote: 'Source Serif 4', Georgia, serif;
+      --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-quote: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --bg: #ffffff; --surface: #ffffff; --surface-2: #f1f3f7; --input-bg: #ffffff;
       --ink: #1F2A44; --ink-2: #435069; --ink-3: #5f6b80;
       --rule: #e1e5ec; --rule-strong: #c5ccd8;
@@ -682,6 +680,14 @@
       .ai2-map .sector-cell .company-logo[src$="DAVE.png"] { max-height: 24px !important; }
       .ai2-map .sector-cell .company-logo[src$="TCEHY.png"] { max-width: 88% !important; }
     }
+
+    /* ── Type: one system sans throughout, as on anomalycapital.co.za
+       (Segoe UI on Windows, San Francisco on Apple, Roboto on Android) ── */
+    .hero-statement { font-weight: 600; letter-spacing: -0.025em; }
+    .section-title, .process-title, .about-heading, .product-name, .contact-intro { letter-spacing: -0.02em; }
+    .card-name, .treemap-title, .step-name, .stage-title, .about-stage, .popup-company-name { letter-spacing: -0.01em; }
+    .sector-pct { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .about-quote { font-style: italic; font-weight: 400; }
 
   </style>
 </head>
