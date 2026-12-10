@@ -526,7 +526,8 @@
     #process + .section-rule { display: none; }
 
     /* ── R2: hero accent, centred logos, always-on process ── */
-    .hero-statement em { color: #ecc45c; }
+    .hero-statement em { color: #ffffff; }
+    .hero-statement .hl { color: var(--hl-bright); }
     .company-logo-area, .sector-cell.small .company-logo-area { justify-content: center; align-items: center; padding: 0; }
     .company-logo { max-width: 50%; max-height: 26%; }
     .sector-cell.small .company-logo { max-height: 34px; max-width: 46%; }
@@ -831,7 +832,7 @@
 <section id="hero">
   <div class="hero-inner">
     <img src="static/BoardAM_Logo.svg" class="hero-logo" alt="BoardAM, first principles investing">
-    <h1 class="hero-statement">We measure the people<br> behind <em>performance.</em></h1>
+    <h1 class="hero-statement">We measure the <span class="hl">people</span><br> behind <em>performance.</em></h1>
     <div class="hero-foot">
       <p class="hero-body">Every great company is a reflection of its leadership.</p>
       <div class="btn-row"><a class="btn btn-primary" href="#process">Our process</a><a class="btn btn-secondary" href="#products">Investment products</a></div>
