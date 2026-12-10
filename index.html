@@ -792,6 +792,9 @@
     .fn-tip span { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.01em; }
     @media (max-width: 700px) { .fn-tip { height: 96px; padding-top: 0.9rem; } .fn-tip span { font-size: 0.85rem; } }
 
+    .fn-tip { height: 130px; }
+    @media (max-width: 700px) { .fn-tip { height: 170px; } .fn-in { padding: 0.7rem 0; } }
+
   </style>
 </head>
 <body>
@@ -1926,6 +1929,35 @@ setTimeout(() => { if (autoPlay) resetTimer(); }, 1200);
     }, 120);
   }, { passive: true });
 }());
+</script>
+
+<script>
+/* AI² funnel: one straight edge from the top corners to the tip, whatever the layer heights */
+{
+  const f = document.querySelector('.funnel');
+  if (f) {
+    let busy = false;
+    const shape = () => {
+      const fr = f.getBoundingClientRect(), H = fr.height, W = f.clientWidth;
+      if (!H || !W) return;
+      for (let pass = 0; pass < 2; pass++) {
+        for (const el of f.children) {
+          const r = el.getBoundingClientRect();
+          const it = (r.top - fr.top) / H * 50, ib = (r.bottom - fr.top) / H * 50;
+          el.style.clipPath = el.classList.contains('fn-tip')
+            ? `polygon(${it}% 0, ${100 - it}% 0, 50% 100%)`
+            : `polygon(${it}% 0, ${100 - it}% 0, ${100 - ib}% 100%, ${ib}% 100%)`;
+          const inner = el.firstElementChild;
+          if (inner && !el.classList.contains('fn-tip')) inner.style.maxWidth = Math.max(80, W * (1 - ib / 50) - 20) + 'px';
+        }
+      }
+    };
+    const run = () => { if (busy) return; busy = true; requestAnimationFrame(() => { shape(); busy = false; }); };
+    const funnelObserver = new ResizeObserver(run);
+    funnelObserver.observe(f);
+    window.addEventListener('load', run);
+  }
+}
 </script>
 </body>
 </html>
