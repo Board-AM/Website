@@ -526,7 +526,8 @@
     #process + .section-rule { display: none; }
 
     /* ── R2: hero accent, centred logos, always-on process ── */
-    .hero-statement em { color: #ecc45c; }
+    .hero-statement em { color: #ffffff; }
+    .hero-statement .hl { color: var(--hl-bright); }
     .company-logo-area, .sector-cell.small .company-logo-area { justify-content: center; align-items: center; padding: 0; }
     .company-logo { max-width: 50%; max-height: 26%; }
     .sector-cell.small .company-logo { max-height: 34px; max-width: 46%; }
@@ -730,7 +731,7 @@
     .mkt-bar span { font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mkt-bar b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
     .mkt-us { background: var(--hl); color: #12212f; }
-    .mkt-cn { background: #ecc45c; color: #2b2112; }
+    .mkt-cn { background: linear-gradient(180deg, #e4e6e8 0%, #c3c7cb 100%); color: #26292c; }
     .mkt-keys { display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.78rem; color: rgba(255,255,255,0.65); }
 
     .tier-card { display: grid; grid-template-columns: 200px minmax(0, 440px); justify-content: center; align-items: center; gap: clamp(2rem, 6vw, 5rem); padding: 1.75rem clamp(1.25rem, 3.5vw, 2.75rem); }
@@ -831,7 +832,7 @@
 <section id="hero">
   <div class="hero-inner">
     <img src="static/BoardAM_Logo.svg" class="hero-logo" alt="BoardAM, first principles investing">
-    <h1 class="hero-statement">We measure the people<br> behind <em>performance.</em></h1>
+    <h1 class="hero-statement">We measure the <span class="hl">people</span><br> behind <em>performance.</em></h1>
     <div class="hero-foot">
       <p class="hero-body">Every great company is a reflection of its leadership.</p>
       <div class="btn-row"><a class="btn btn-primary" href="#process">Our process</a><a class="btn btn-secondary" href="#products">Investment products</a></div>
