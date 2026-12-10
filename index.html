@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="en">
+<html lang="en" data-palette="charcoal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,6 +7,25 @@
   <meta name="turnstile-sitekey" content="">
   <link rel="icon" type="image/svg+xml" href="./static/BoardAM_Icon.svg">
   <style>
+    /* ── Colour themes. Every former navy / blue-grey value reads from these. ── */
+    :root, html[data-palette="navy"] {
+      --c-dark: #1F2A44; --c-dark-deep: #13203a; --c-dark-hover: #2e3d61; --c-dark-rgb: 31, 42, 68; --c-shadow-rgb: 15, 37, 64;
+      --c-ink-2: #435069; --c-ink-3: #5f6b80; --c-on-dark-2: #c9d0dd; --c-mute: #8f9bb3; --c-mute-2: #aab4c6;
+      --c-panel: #f4f7fb; --c-panel-2: #f6f8fb; --c-panel-3: #f6f7fa; --c-panel-4: #f1f3f7; --c-panel-5: #eef3f8;
+      --c-rule: #e1e5ec; --c-rule-2: #d5dbe6; --c-rule-3: #c5ccd8;
+    }
+    html[data-palette="charcoal"], html[data-palette="graphite"], html[data-palette="taupe"] {
+      --c-dark-rgb: 43, 40, 38; --c-shadow-rgb: 40, 33, 27;
+      --c-ink-2: #57514b; --c-ink-3: #7b746c; --c-on-dark-2: #d6d0c8; --c-mute: #a39b91; --c-mute-2: #b9b2a8;
+      --c-panel: #f5f3ef; --c-panel-2: #f7f5f2; --c-panel-3: #f6f4f1; --c-panel-4: #f2efea; --c-panel-5: #efebe5;
+      --c-rule: #e5e0d9; --c-rule-2: #d9d3cb; --c-rule-3: #cbc4ba;
+    }
+    html[data-palette="charcoal"] { --c-dark: #2B2826; --c-dark-deep: #1d1b19; --c-dark-hover: #3b3734; }
+    html[data-palette="graphite"] { --c-dark: #45403B; --c-dark-deep: #2b2825; --c-dark-hover: #534d47; --c-dark-rgb: 69, 64, 59; }
+    html[data-palette="taupe"]    { --c-dark: #5C554D; --c-dark-deep: #2b2825; --c-dark-hover: #6a625a; --c-dark-rgb: 92, 85, 77; }
+    /* body text on light backgrounds stays a warm near-black in every warm theme */
+    html[data-palette="graphite"] .section-title, html[data-palette="taupe"] .section-title { color: #2B2826; }
+
     /* ════════════════════════════════════════════
        BoardAM — light alternatives: shared base.
        Every colour, face and radius comes from the
@@ -431,22 +450,22 @@
       --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-quote: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --bg: #ffffff; --surface: #ffffff; --surface-2: #f1f3f7; --input-bg: #ffffff;
-      --ink: #1F2A44; --ink-2: #435069; --ink-3: #5f6b80;
-      --rule: #e1e5ec; --rule-strong: #c5ccd8;
-      --brand: #1F2A44; --on-brand: #ffffff;
+      --bg: #ffffff; --surface: #ffffff; --surface-2: var(--c-panel-4); --input-bg: #ffffff;
+      --ink: var(--c-dark); --ink-2: var(--c-ink-2); --ink-3: var(--c-ink-3);
+      --rule: var(--c-rule); --rule-strong: var(--c-rule-3);
+      --brand: var(--c-dark); --on-brand: #ffffff;
       --accent: #5aaee8; --accent-text: #1d6aa6;
-      --chart-1: #1F2A44; --chart-2: #8f9bb3;
-      --title-ink: #1F2A44; --title-weight: 600; --title-size: clamp(2.1rem, 3.6vw, 3rem); --title-tracking: -0.01em;
-      --stage-active: #1F2A44; --stage-active-bg: #f6f7fa;
-      --cell-bg: #ffffff; --cell-hover: #f6f7fa; --watermark: rgba(31, 42, 68, 0.08);
-      --placeholder: #835a00; --selection: #cfe6f8; --focus: #1F2A44; --focus-ring: rgba(31, 42, 68, 0.12);
-      --nav-bg: #1F2A44; --nav-rule: #1F2A44; --nav-ink: #ffffff; --nav-ink-2: #c9d0dd; --nav-accent: #8fd0ff; --nav-cta-rule: rgba(255,255,255,0.4);
-      --footer-bg: #1F2A44; --footer-ink: #c9d0dd; --footer-accent: #8fd0ff;
+      --chart-1: var(--c-dark); --chart-2: var(--c-mute);
+      --title-ink: var(--c-dark); --title-weight: 600; --title-size: clamp(2.1rem, 3.6vw, 3rem); --title-tracking: -0.01em;
+      --stage-active: var(--c-dark); --stage-active-bg: var(--c-panel-3);
+      --cell-bg: #ffffff; --cell-hover: var(--c-panel-3); --watermark: rgba(var(--c-dark-rgb), 0.08);
+      --placeholder: #835a00; --selection: #cfe6f8; --focus: var(--c-dark); --focus-ring: rgba(var(--c-dark-rgb), 0.12);
+      --nav-bg: var(--c-dark); --nav-rule: var(--c-dark); --nav-ink: #ffffff; --nav-ink-2: var(--c-on-dark-2); --nav-accent: #8fd0ff; --nav-cta-rule: rgba(255,255,255,0.4);
+      --footer-bg: var(--c-dark); --footer-ink: var(--c-on-dark-2); --footer-accent: #8fd0ff;
       --radius: 0px; --radius-sm: 0px;
       --nav-h: 68px; --container: 1140px; --section-y: clamp(4.5rem, 8vw, 7rem);
       --sky: #8fd0ff;
-      --btn-bg: #1F2A44; --btn-ink: #ffffff; --btn-bg-hover: #2e3d61; --btn2-ink: #1F2A44; --btn2-rule: #c5ccd8;
+      --btn-bg: var(--c-dark); --btn-ink: #ffffff; --btn-bg-hover: var(--c-dark-hover); --btn2-ink: var(--c-dark); --btn2-rule: var(--c-rule-3);
     }
     .nav-logo img { filter: brightness(0) invert(1); }
 
@@ -457,17 +476,17 @@
     .hero-statement { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.8rem, 6.4vw, 5.5rem); line-height: 1.02; letter-spacing: -0.02em; max-width: 14ch; }
     .hero-statement em { font-style: normal; color: inherit; }
     .hero-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-top: clamp(2.5rem, 6vw, 4rem); padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.22); }
-    .hero-body { font-size: 1.15rem; color: #d5dbe6; max-width: 32rem; }
-    #hero { --btn-bg: #8fd0ff; --btn-ink: #13203a; --btn-bg-hover: #b5e0ff; --btn2-ink: #ffffff; --btn2-rule: rgba(255,255,255,0.45); }
+    .hero-body { font-size: 1.15rem; color: var(--c-rule-2); max-width: 32rem; }
+    #hero { --btn-bg: #8fd0ff; --btn-ink: var(--c-dark-deep); --btn-bg-hover: #b5e0ff; --btn2-ink: #ffffff; --btn2-rule: rgba(255,255,255,0.45); }
 
     /* The products section becomes the second navy band */
     #products { background: var(--brand); color: #fff;
-      --ink: #ffffff; --ink-2: #d5dbe6; --ink-3: #aab4c6; --title-ink: #ffffff;
+      --ink: #ffffff; --ink-2: var(--c-rule-2); --ink-3: var(--c-mute-2); --title-ink: #ffffff;
       --rule: rgba(255,255,255,0.16); --rule-strong: rgba(255,255,255,0.32);
       --accent: var(--sky); --accent-text: var(--sky);
-      --btn-bg: #8fd0ff; --btn-ink: #13203a; --btn-bg-hover: #b5e0ff;
-      --cell-bg: #ffffff; --cell-hover: #f6f7fa; --placeholder: #e9c46a; }
-    #products .treemap { --ink: #1F2A44; --ink-2: #435069; --ink-3: #5f6b80; border-color: transparent; background: rgba(31,42,68,0.25); }
+      --btn-bg: #8fd0ff; --btn-ink: var(--c-dark-deep); --btn-bg-hover: #b5e0ff;
+      --cell-bg: #ffffff; --cell-hover: var(--c-panel-3); --placeholder: #e9c46a; }
+    #products .treemap { --ink: var(--c-dark); --ink-2: var(--c-ink-2); --ink-3: var(--c-ink-3); border-color: transparent; background: rgba(var(--c-dark-rgb),0.25); }
     #products .product-empty { border-color: rgba(255,255,255,0.32); }
     #products + .section-rule, .section-rule:has(+ #products) { display: none; }
     #contact { background: var(--surface-2); }
@@ -506,8 +525,8 @@
     :root { --chart-1: #2c6cb0; --chart-2: #9db8d6; }
 
     /* Investment Process, refined after P4: pale sky band, soft rounded cards */
-    #process { background: #eef3f8; --rule: #d6e0ea; --rule-strong: #b6c6d8; --stage-active: #2c6cb0; --stage-active-bg: #ffffff; }
-    #process .stage { border-radius: 12px; box-shadow: 0 1px 2px rgba(15, 37, 64, 0.05); }
+    #process { background: var(--c-panel-5); --rule: #d6e0ea; --rule-strong: #b6c6d8; --stage-active: #2c6cb0; --stage-active-bg: #ffffff; }
+    #process .stage { border-radius: 12px; box-shadow: 0 1px 2px rgba(var(--c-shadow-rgb), 0.05); }
     #process .stage.active { box-shadow: 0 6px 20px -10px rgba(23, 64, 111, 0.35); }
     #process .scorecard { border-radius: 8px; }
     #process .scorecard-header { background: #17406f; }
@@ -561,12 +580,12 @@
     .section-rule { display: none; }
     .treemap { gap: 8px; background: transparent !important; border: 0 !important; overflow: visible; }
     .col-left, .col-mid, .col-right, .col-right-row3 { gap: 8px; }
-    .sector-cell { border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 37, 64, 0.06); transition: background 0.2s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s; }
-    .sector-cell:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(15, 37, 64, 0.35); }
+    .sector-cell { border-radius: 14px; box-shadow: 0 1px 2px rgba(var(--c-shadow-rgb), 0.06); transition: background 0.2s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s; }
+    .sector-cell:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(var(--c-shadow-rgb), 0.35); }
     .btn { border-radius: 999px; padding: 0.8rem 1.5rem; }
     .form-group input, .form-group textarea { border-radius: 12px; }
     .submit-btn { border-radius: 999px; }
-    .contact-box { border-radius: 20px; border: 0; box-shadow: 0 20px 40px -24px rgba(15, 37, 64, 0.3); }
+    .contact-box { border-radius: 20px; border: 0; box-shadow: 0 20px 40px -24px rgba(var(--c-shadow-rgb), 0.3); }
     .team-leader .card-visual, .team-card .card-visual { border-radius: 16px; overflow: hidden; }
     .team-leader, .team-card { border-top: 0; }
     .team-card:last-child { border-bottom: 0; }
@@ -577,19 +596,19 @@
        Proposal 3 base + Thread team cards + Layers holdings, About and Process. Straight section edges. */
 
     /* Team: soft white cards (from Thread) */
-    #team { background: #f6f8fb; }
-    .team-leader, .team-card { padding: 1.5rem; margin-bottom: 1rem; background: #ffffff; border-radius: 20px; box-shadow: 0 1px 2px rgba(15, 37, 64, 0.05), 0 10px 24px -18px rgba(15, 37, 64, 0.22); }
+    #team { background: var(--c-panel-2); }
+    .team-leader, .team-card { padding: 1.5rem; margin-bottom: 1rem; background: #ffffff; border-radius: 20px; box-shadow: 0 1px 2px rgba(var(--c-shadow-rgb), 0.05), 0 10px 24px -18px rgba(var(--c-shadow-rgb), 0.22); }
 
     /* Investment Process: a white panel that rises into the hero (from Layers) */
     #hero { padding-bottom: calc(clamp(4rem, 9vw, 7rem) + 140px); }
     #process { background: transparent; margin-top: -170px; position: relative; z-index: 2; padding-top: 0; }
-    #process .process-inner { background: #ffffff; border-radius: 28px; padding: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 3vw, 2.75rem); box-shadow: 0 30px 60px -30px rgba(15, 37, 64, 0.35); }
-    #process .stage { background: #f4f7fb; border-color: transparent; }
+    #process .process-inner { background: #ffffff; border-radius: 28px; padding: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 3vw, 2.75rem); box-shadow: 0 30px 60px -30px rgba(var(--c-shadow-rgb), 0.35); }
+    #process .stage { background: var(--c-panel); border-color: transparent; }
     #process .stage.active { background: #ffffff; border-color: #2c6cb0; }
 
     /* About: steps swing left and right, figures in soft panels (from Layers) */
     .about-step:nth-child(even) .about-copy { order: 2; }
-    .about-visual { border-top: 0; background: #f4f7fb; border-radius: 22px; padding: clamp(1.4rem, 3vw, 2rem); }
+    .about-visual { border-top: 0; background: var(--c-panel); border-radius: 22px; padding: clamp(1.4rem, 3vw, 2rem); }
 
     /* About: stage labels read as headings, not captions */
     .about-stage { font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 1.9rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 0.9rem; }
@@ -613,7 +632,7 @@
 
     /* AI² holdings: United States | China, each split into four AI tiers */
     .ai2-map { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-    #products .ai2-map .sector-cell { --ink: #1F2A44; --ink-2: #435069; --ink-3: #5f6b80; }
+    #products .ai2-map .sector-cell { --ink: var(--c-dark); --ink-2: var(--c-ink-2); --ink-3: var(--c-ink-3); }
     .ai2-region { display: grid; grid-template-rows: auto minmax(260px, auto) minmax(220px, auto); gap: 8px; }
     .ai2-region-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0 0.15rem 0.35rem; border-bottom: 2px solid #5aaee8; margin-bottom: 0.35rem; }
     .ai2-region-name { font-family: var(--font-display); font-size: 1.15rem; color: #fff; }
