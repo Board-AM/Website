@@ -787,6 +787,11 @@
       .fn-sub { font-size: 0.72rem; }
     }
 
+    .fn-tip { --b: calc(5 * var(--taper)); clip-path: polygon(var(--b) 0, calc(100% - var(--b)) 0, 50% 100%);
+      height: 110px; background: #ecc45c; color: #2b2112; display: flex; justify-content: center; align-items: flex-start; padding-top: 1.1rem; }
+    .fn-tip span { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.01em; }
+    @media (max-width: 700px) { .fn-tip { height: 96px; padding-top: 0.9rem; } .fn-tip span { font-size: 0.85rem; } }
+
   </style>
 </head>
 <body>
@@ -1543,6 +1548,7 @@
           <li class="fn-row fn-3"><div class="fn-in"><span class="fn-big">BAM + FAM</span><span class="fn-lab">Board and Financial Assessment Models</span></div></li>
           <li class="fn-row fn-4"><div class="fn-in"><span class="fn-big">AI Score</span><span class="fn-lab">Composite ranking</span></div></li>
           <li class="fn-row fn-5"><div class="fn-in"><span class="fn-big">100+</span><span class="fn-lab">Positions</span></div></li>
+          <li class="fn-tip"><span>Portfolio</span></li>
         </ol>
       </div>
 
