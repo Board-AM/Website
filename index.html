@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="./static/BoardAM_Icon.svg">
   <style>
 
-    /* ── Highlight palettes (gold #d9b45f stays in every one) ── */
+    /* ── Highlight palettes (gold #ecc45c stays in every one) ── */
     :root, html[data-accent="blue"] { --hl-bright: #8fd0ff; --hl-bright-2: #b5e0ff; --hl: #5aaee8; --hl-mid: #2c6cb0; --hl-deep: #17406f; --hl-soft: #7fa3c9; --hl-pale: #c9d9ea; --hl-tint: #e3ebf4; --hl-line: #b6c6d8; --hl-x1: #9db8d6; --hl-x2: #d6e0ea; --hl-x3: #1d6aa6; --hl-sel: #cfe6f8; }
     html[data-accent="sage"] { --hl-bright: #d2ecc6; --hl-bright-2: #e3f4db; --hl: #a6d69a; --hl-mid: #5f9a66; --hl-deep: #2e5a3c; --hl-soft: #a2c99c; --hl-pale: #d6e9d0; --hl-tint: #ecf5e8; --hl-line: #c6dfc0; --hl-x1: #b5d8ae; --hl-x2: #e1efdc; --hl-x3: #4c8455; --hl-sel: #dcf0d3; }
     html[data-accent="aqua"] { --hl-bright: #5ee6ea; --hl-bright-2: #9ef0f2; --hl: #1fc8d0; --hl-mid: #0e8f9a; --hl-deep: #0a4e59; --hl-soft: #64c9cf; --hl-pale: #bdeaec; --hl-tint: #e0f7f8; --hl-line: #a6e0e3; --hl-x1: #86d8dc; --hl-x2: #cdf1f2; --hl-x3: #0a7a85; --hl-sel: #b8f3f4; }
@@ -493,7 +493,7 @@
       --rule: rgba(255,255,255,0.16); --rule-strong: rgba(255,255,255,0.32);
       --accent: var(--sky); --accent-text: var(--sky);
       --btn-bg: var(--hl-bright); --btn-ink: var(--c-dark-deep); --btn-bg-hover: var(--hl-bright-2);
-      --cell-bg: #ffffff; --cell-hover: var(--c-panel-3); --placeholder: #e9c46a; }
+      --cell-bg: #ffffff; --cell-hover: var(--c-panel-3); --placeholder: #f3d27a; }
     #products .treemap { --ink: var(--c-dark); --ink-2: var(--c-ink-2); --ink-3: var(--c-ink-3); border-color: transparent; background: rgba(var(--c-dark-rgb),0.25); }
     #products .product-empty { border-color: rgba(255,255,255,0.32); }
     #products + .section-rule, .section-rule:has(+ #products) { display: none; }
@@ -541,7 +541,7 @@
     #process + .section-rule { display: none; }
 
     /* ── R2: hero accent, centred logos, always-on process ── */
-    .hero-statement em { color: #d9b45f; }
+    .hero-statement em { color: #ecc45c; }
     .company-logo-area, .sector-cell.small .company-logo-area { justify-content: center; align-items: center; padding: 0; }
     .company-logo { max-width: 50%; max-height: 26%; }
     .sector-cell.small .company-logo { max-height: 34px; max-width: 46%; }
@@ -720,12 +720,13 @@
     .ai2-block { margin-top: clamp(2rem, 4vw, 2.75rem); }
     .ai2-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
     .ai2-head .treemap-legend { margin: 0; }
-    .t10-card, .tier-card { background: #fff; color: #2B2826; border-radius: 16px; padding: 0.5rem 1.25rem; box-shadow: 0 1px 2px rgba(var(--c-shadow-rgb), 0.06); }
+    .t10-card, .tier-card { background: #fff; color: #2B2826; border-radius: 16px; padding: 0.5rem clamp(1.25rem, 3.5vw, 2.75rem); box-shadow: 0 1px 2px rgba(var(--c-shadow-rgb), 0.06); }
     .t10 { list-style: none; margin: 0; padding: 0; }
-    .t10-row { display: grid; grid-template-columns: 1.6rem 92px minmax(0, 1fr) minmax(0, 0.9fr) 4.2rem 3.6rem; align-items: center; gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--c-rule); }
+    .t10-row { display: grid; grid-template-columns: 2rem 104px minmax(0, 1.15fr) minmax(0, 0.85fr) 5rem 5.5rem; align-items: center; gap: 0 1.5rem; padding: 0.7rem 0; border-top: 1px solid var(--c-rule); }
     .t10 .t10-row:first-child { border-top-color: var(--c-rule-2); }
     .t10-cols { border-top: 0; padding: 0.6rem 0 0.4rem; font-size: 0.72rem; color: var(--c-ink-3); }
     .t10-cols span:nth-child(5), .t10-cols span:nth-child(6) { text-align: right; }
+    .t10-name { padding-left: 0.25rem; }
     .t10-rank { font-size: 0.85rem; color: var(--c-ink-3); font-variant-numeric: tabular-nums; }
     .t10-logo { display: flex; align-items: center; height: 28px; }
     .t10-logo img { max-height: 24px; max-width: 88px; object-fit: contain; }
@@ -743,10 +744,10 @@
     .mkt-bar span { font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mkt-bar b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
     .mkt-us { background: var(--hl); color: #12212f; }
-    .mkt-cn { background: #d9b45f; color: #2b2112; }
+    .mkt-cn { background: #ecc45c; color: #2b2112; }
     .mkt-keys { display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.78rem; color: rgba(255,255,255,0.65); }
 
-    .tier-card { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 3rem); padding: 1.5rem clamp(1.25rem, 3vw, 2.5rem); }
+    .tier-card { display: grid; grid-template-columns: 200px minmax(0, 440px); justify-content: center; align-items: center; gap: clamp(2rem, 6vw, 5rem); padding: 1.75rem clamp(1.25rem, 3.5vw, 2.75rem); }
     .tier-donut { width: 100%; max-width: 200px; display: block; }
     .tier-n { font-size: 26px; font-weight: 600; fill: #2B2826; }
     .tier-l { font-size: 10px; fill: var(--c-ink-3); }
@@ -776,7 +777,7 @@
     }
 
     /* "Investment Products" heading in the gold of "performance." */
-    #products .section-title { color: #d9b45f; }
+    #products .section-title { color: #ecc45c; }
 
   </style>
 </head>
@@ -1423,7 +1424,7 @@
         </dl>
       </div>
       <div class="ai2-block">
-        <div class="ai2-head"><h4 class="treemap-title">Top 10 holdings</h4><p class="treemap-legend">Both markets · weight in portfolio · AI score (0–10)</p></div>
+        <div class="ai2-head"><h4 class="treemap-title">Top 10 holdings</h4><p class="treemap-legend">Weight in portfolio · AI score (0–10)</p></div>
         <div class="t10-card">
           <div class="t10-row t10-cols" aria-hidden="true"><span>#</span><span></span><span>Company</span><span></span><span>Weight</span><span>AI score</span></div>
           <ol class="t10">
@@ -1517,11 +1518,10 @@
           <div class="mkt-us" style="width:67%"><span>United States</span><b>67%</b></div>
           <div class="mkt-cn" style="width:33%"><span>China</span><b>33%</b></div>
         </div>
-        <div class="mkt-keys"><span>Russell 3000</span><span>Hang Seng Composite</span></div>
       </div>
 
       <div class="ai2-block">
-        <div class="ai2-head"><h4 class="treemap-title">Exposure by AI tier</h4><p class="treemap-legend">Both markets</p></div>
+        <div class="ai2-head"><h4 class="treemap-title">Exposure by AI tier</h4></div>
         <div class="tier-card">
           <svg class="tier-donut" viewBox="0 0 140 140" role="img" aria-label="Applications 45.9%, Infrastructure 25.4%, Enablers 16.3%, Adopters 12.4%"><circle r="49" cx="70" cy="70" fill="none" stroke-width="22" stroke-dasharray="140.12 167.76" stroke-dashoffset="0.00" transform="rotate(-90 70 70)" style="stroke:var(--hl-deep)" /><circle r="49" cx="70" cy="70" fill="none" stroke-width="22" stroke-dasharray="77.00 230.88" stroke-dashoffset="-141.32" transform="rotate(-90 70 70)" style="stroke:var(--hl-mid)" /><circle r="49" cx="70" cy="70" fill="none" stroke-width="22" stroke-dasharray="48.98 258.89" stroke-dashoffset="-219.52" transform="rotate(-90 70 70)" style="stroke:var(--hl-soft)" /><circle r="49" cx="70" cy="70" fill="none" stroke-width="22" stroke-dasharray="36.98 270.90" stroke-dashoffset="-269.70" transform="rotate(-90 70 70)" style="stroke:var(--hl-pale)" /><text x="70" y="66" text-anchor="middle" class="tier-n">4</text><text x="70" y="84" text-anchor="middle" class="tier-l">AI tiers</text></svg>
           <ul class="tier-legend"><li><i style="background:var(--hl-deep)"></i><span>Applications</span><b>45.9%</b></li><li><i style="background:var(--hl-mid)"></i><span>Infrastructure</span><b>25.4%</b></li><li><i style="background:var(--hl-soft)"></i><span>Enablers</span><b>16.3%</b></li><li><i style="background:var(--hl-pale)"></i><span>Adopters</span><b>12.4%</b></li></ul>
