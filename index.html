@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="en" data-palette="charcoal">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,18 +10,14 @@
 
     /* ── Highlight: aqua (gold #ecc45c is the second accent) ── */
     :root { --hl-bright: #5ee6ea; --hl-bright-2: #9ef0f2; --hl: #1fc8d0; --hl-mid: #0e8f9a; --hl-deep: #0a4e59; --hl-soft: #64c9cf; --hl-pale: #bdeaec; --hl-tint: #e0f7f8; --hl-line: #a6e0e3; --hl-x1: #86d8dc; --hl-x2: #cdf1f2; --hl-x3: #0a7a85; --hl-sel: #b8f3f4; }
-    /* ── Colour themes. Every former navy / blue-grey value reads from these. ── */
+    /* ── Colours: warm taupe for dark bands, warm greys for text and panels ── */
     :root {
       --c-dark-rgb: 43, 40, 38; --c-shadow-rgb: 40, 33, 27;
       --c-ink-2: #57514b; --c-ink-3: #7b746c; --c-on-dark-2: #d6d0c8; --c-mute: #a39b91; --c-mute-2: #b9b2a8;
       --c-panel: #f5f3ef; --c-panel-2: #f7f5f2; --c-panel-3: #f6f4f1; --c-panel-4: #f2efea; --c-panel-5: #efebe5;
       --c-rule: #e5e0d9; --c-rule-2: #d9d3cb; --c-rule-3: #cbc4ba;
     }
-    :root, html[data-palette="charcoal"] { --c-dark: #2B2826; --c-dark-deep: #1d1b19; --c-dark-hover: #3b3734; }
-    html[data-palette="graphite"] { --c-dark: #45403B; --c-dark-deep: #2b2825; --c-dark-hover: #534d47; --c-dark-rgb: 69, 64, 59; }
-    html[data-palette="taupe"]    { --c-dark: #5C554D; --c-dark-deep: #2b2825; --c-dark-hover: #6a625a; --c-dark-rgb: 92, 85, 77; }
-    /* body text on light backgrounds stays a warm near-black in every warm theme */
-    html[data-palette="graphite"] .section-title, html[data-palette="taupe"] .section-title { color: #2B2826; }
+    :root { --c-dark: #5C554D; --c-dark-deep: #2b2825; --c-dark-hover: #6a625a; --c-dark-rgb: 92, 85, 77; --c-text: #2B2826; }
 
     /* ════════════════════════════════════════════
        BoardAM — light alternatives: shared base.
@@ -448,12 +444,12 @@
       --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-quote: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --bg: #ffffff; --surface: #ffffff; --surface-2: var(--c-panel-4); --input-bg: #ffffff;
-      --ink: var(--c-dark); --ink-2: var(--c-ink-2); --ink-3: var(--c-ink-3);
+      --ink: var(--c-text); --ink-2: var(--c-ink-2); --ink-3: var(--c-ink-3);
       --rule: var(--c-rule); --rule-strong: var(--c-rule-3);
       --brand: var(--c-dark); --on-brand: #ffffff;
       --accent: var(--hl); --accent-text: var(--hl-x3);
       --chart-1: var(--c-dark); --chart-2: var(--c-mute);
-      --title-ink: var(--c-dark); --title-weight: 600; --title-size: clamp(2.1rem, 3.6vw, 3rem); --title-tracking: -0.01em;
+      --title-ink: var(--c-text); --title-weight: 600; --title-size: clamp(2.1rem, 3.6vw, 3rem); --title-tracking: -0.01em;
       --stage-active: var(--c-dark); --stage-active-bg: var(--c-panel-3);
       --cell-bg: #ffffff; --cell-hover: var(--c-panel-3); --watermark: rgba(var(--c-dark-rgb), 0.08);
       --placeholder: #835a00; --selection: var(--hl-sel); --focus: var(--c-dark); --focus-ring: rgba(var(--c-dark-rgb), 0.12);
@@ -462,7 +458,7 @@
       --radius: 0px; --radius-sm: 0px;
       --nav-h: 68px; --container: 1140px; --section-y: clamp(4.5rem, 8vw, 7rem);
       --sky: var(--hl-bright);
-      --btn-bg: var(--c-dark); --btn-ink: #ffffff; --btn-bg-hover: var(--c-dark-hover); --btn2-ink: var(--c-dark); --btn2-rule: var(--c-rule-3);
+      --btn-bg: var(--c-dark); --btn-ink: #ffffff; --btn-bg-hover: var(--c-dark-hover); --btn2-ink: var(--c-text); --btn2-rule: var(--c-rule-3);
     }
     .nav-logo img { filter: brightness(0) invert(1); }
 
@@ -483,7 +479,7 @@
       --accent: var(--sky); --accent-text: var(--sky);
       --btn-bg: var(--hl-bright); --btn-ink: var(--c-dark-deep); --btn-bg-hover: var(--hl-bright-2);
       --cell-bg: #ffffff; --cell-hover: var(--c-panel-3); --placeholder: #f3d27a; }
-    #products .treemap { --ink: var(--c-dark); --ink-2: var(--c-ink-2); --ink-3: var(--c-ink-3); border-color: transparent; background: rgba(var(--c-dark-rgb),0.25); }
+    #products .treemap { --ink: var(--c-text); --ink-2: var(--c-ink-2); --ink-3: var(--c-ink-3); border-color: transparent; background: rgba(var(--c-dark-rgb),0.25); }
     #products .product-empty { border-color: rgba(255,255,255,0.32); }
     #products + .section-rule, .section-rule:has(+ #products) { display: none; }
     #contact { background: var(--surface-2); }
@@ -629,7 +625,7 @@
 
     /* AI² holdings: United States | China, each split into four AI tiers */
     .ai2-map { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-    #products .ai2-map .sector-cell { --ink: var(--c-dark); --ink-2: var(--c-ink-2); --ink-3: var(--c-ink-3); }
+    #products .ai2-map .sector-cell { --ink: var(--c-text); --ink-2: var(--c-ink-2); --ink-3: var(--c-ink-3); }
     .ai2-region { display: grid; grid-template-rows: auto minmax(260px, auto) minmax(220px, auto); gap: 8px; }
     .ai2-region-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0 0.15rem 0.35rem; border-bottom: 2px solid var(--hl); margin-bottom: 0.35rem; }
     .ai2-region-name { font-family: var(--font-display); font-size: 1.15rem; color: #fff; }
