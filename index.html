@@ -765,6 +765,28 @@
     /* "Investment Products" heading in the gold of "performance." */
     #products .section-title { color: #ecc45c; }
 
+    /* ── AI²: how it is built (funnel) ── */
+    .funnel { --taper: 7.5%; list-style: none; margin: 0 auto; padding: 0; max-width: 980px; display: grid; gap: 6px; }
+    .fn-row { --t: calc(var(--i) * var(--taper)); --b: calc((var(--i) + 1) * var(--taper));
+      clip-path: polygon(var(--t) 0, calc(100% - var(--t)) 0, calc(100% - var(--b)) 100%, var(--b) 100%);
+      min-height: 104px; display: flex; align-items: center; justify-content: center; text-align: center; color: #2B2826; }
+    .fn-in { display: grid; gap: 0.2rem; padding: 0.9rem 0; max-width: calc(100% - 2 * var(--b) - 1rem); }
+    .fn-big { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .fn-lab { font-size: 0.92rem; font-weight: 600; }
+    .fn-sub { font-size: 0.8rem; color: var(--c-ink-2); }
+    .fn-1 { --i: 0; background: #f5f3ef; }
+    .fn-2 { --i: 1; background: #e4f3f2; }
+    .fn-3 { --i: 2; background: #c8eeef; }
+    .fn-4 { --i: 3; background: #a1e9eb; }
+    .fn-5 { --i: 4; background: var(--hl-bright); min-height: 96px; }
+    @media (max-width: 700px) {
+      .funnel { --taper: 4.5%; gap: 5px; }
+      .fn-row { min-height: 92px; }
+      .fn-big { font-size: 1.35rem; }
+      .fn-lab { font-size: 0.82rem; }
+      .fn-sub { font-size: 0.72rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -1511,6 +1533,17 @@
           <svg class="tier-donut" viewBox="0 0 140 140" role="img" aria-label="Applications 45.9%, Infrastructure 25.4%, Enablers 16.3%, Adopters 12.4%"><circle r="49" cx="70" cy="70" fill="none" stroke-width="22" stroke-dasharray="140.12 167.76" stroke-dashoffset="0.00" transform="rotate(-90 70 70)" style="stroke:var(--hl-deep)" /><circle r="49" cx="70" cy="70" fill="none" stroke-width="22" stroke-dasharray="77.00 230.88" stroke-dashoffset="-141.32" transform="rotate(-90 70 70)" style="stroke:var(--hl-mid)" /><circle r="49" cx="70" cy="70" fill="none" stroke-width="22" stroke-dasharray="48.98 258.89" stroke-dashoffset="-219.52" transform="rotate(-90 70 70)" style="stroke:var(--hl-soft)" /><circle r="49" cx="70" cy="70" fill="none" stroke-width="22" stroke-dasharray="36.98 270.90" stroke-dashoffset="-269.70" transform="rotate(-90 70 70)" style="stroke:var(--hl-pale)" /><text x="70" y="66" text-anchor="middle" class="tier-n">4</text><text x="70" y="84" text-anchor="middle" class="tier-l">AI tiers</text></svg>
           <ul class="tier-legend"><li><i style="background:var(--hl-deep)"></i><span>Applications</span><b>45.9%</b></li><li><i style="background:var(--hl-mid)"></i><span>Infrastructure</span><b>25.4%</b></li><li><i style="background:var(--hl-soft)"></i><span>Enablers</span><b>16.3%</b></li><li><i style="background:var(--hl-pale)"></i><span>Adopters</span><b>12.4%</b></li></ul>
         </div>
+      </div>
+
+      <div class="ai2-block">
+        <div class="ai2-head"><h4 class="treemap-title">How AI<sup>2</sup> is built</h4></div>
+        <ol class="funnel" aria-label="From a universe of 3,500+ companies to 100+ positions">
+          <li class="fn-row fn-1"><div class="fn-in"><span class="fn-big">3,500+</span><span class="fn-lab">Universe</span><span class="fn-sub">US, China and Pre-IPO</span></div></li>
+          <li class="fn-row fn-2"><div class="fn-in"><span class="fn-big">~600</span><span class="fn-lab">AI Impact Classification</span><span class="fn-sub">Models · Infrastructure · Applications · Enablers · Adopters</span></div></li>
+          <li class="fn-row fn-3"><div class="fn-in"><span class="fn-big">BAM + FAM</span><span class="fn-lab">Board and Financial Assessment Models</span></div></li>
+          <li class="fn-row fn-4"><div class="fn-in"><span class="fn-big">AI Score</span><span class="fn-lab">Composite ranking</span></div></li>
+          <li class="fn-row fn-5"><div class="fn-in"><span class="fn-big">100+</span><span class="fn-lab">Positions</span></div></li>
+        </ol>
       </div>
 
       <p class="product-note">Illustrative portfolio. Weights, allocations and AI scores are shown to explain the method and are not a recommendation or a record of actual holdings.</p>
