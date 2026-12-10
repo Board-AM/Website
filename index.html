@@ -722,7 +722,7 @@
     .ai2-head .treemap-legend { margin: 0; }
     .t10-card, .tier-card { background: #fff; color: #2B2826; border-radius: 16px; padding: 0.5rem clamp(1.25rem, 3.5vw, 2.75rem); box-shadow: 0 1px 2px rgba(var(--c-shadow-rgb), 0.06); }
     .t10 { list-style: none; margin: 0; padding: 0; }
-    .t10-row { display: grid; grid-template-columns: 2rem 104px minmax(0, 1.15fr) minmax(0, 0.85fr) 5rem 5.5rem; align-items: center; gap: 0 1.5rem; padding: 0.7rem 0; border-top: 1px solid var(--c-rule); }
+    .t10-row { display: grid; grid-template-columns: 2rem 104px minmax(0, 1.15fr) minmax(0, 0.85fr) 5rem 4.5rem; align-items: center; gap: 0 1.5rem; padding: 0.7rem 0; border-top: 1px solid var(--c-rule); }
     .t10 .t10-row:first-child { border-top-color: var(--c-rule-2); }
     .t10-cols { border-top: 0; padding: 0.6rem 0 0.4rem; font-size: 0.72rem; color: var(--c-ink-3); }
     .t10-cols span:nth-child(5), .t10-cols span:nth-child(6) { text-align: right; }
@@ -736,6 +736,7 @@
     .t10-bar { height: 6px; border-radius: 3px; background: var(--c-panel-4); overflow: hidden; }
     .t10-bar i { display: block; height: 100%; border-radius: 3px; background: var(--hl-mid); }
     .t10-w, .t10-s { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+    .t10-s, .t10-cols span:nth-child(6) { text-align: center; }
     .t10-w { font-weight: 600; }
     .t10-s { color: var(--c-ink-2); }
 
@@ -1424,7 +1425,7 @@
         </dl>
       </div>
       <div class="ai2-block">
-        <div class="ai2-head"><h4 class="treemap-title">Top 10 holdings</h4><p class="treemap-legend">Weight in portfolio · AI score (0–10)</p></div>
+        <div class="ai2-head"><h4 class="treemap-title">Top 10 holdings</h4></div>
         <div class="t10-card">
           <div class="t10-row t10-cols" aria-hidden="true"><span>#</span><span></span><span>Company</span><span></span><span>Weight</span><span>AI score</span></div>
           <ol class="t10">
