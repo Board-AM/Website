@@ -725,6 +725,11 @@
     .t10-s, .t10-cols span:nth-child(6) { text-align: center; }
     .t10-w { font-weight: 600; }
     .t10-s { color: var(--c-ink-2); }
+    .t10 .t10-row[data-company] .t10-name, .t10 .t10-row[data-company] .t10-bar i { transition: color 0.15s, background-color 0.15s; }
+    @media (hover: hover) {
+      .t10 .t10-row[data-company]:hover .t10-name { color: var(--hl-x3); }
+      .t10 .t10-row[data-company]:hover .t10-bar i { background: var(--hl); }
+    }
 
     .mkt-bar { display: flex; gap: 4px; height: 56px; border-radius: 14px; overflow: hidden; }
     .mkt-bar > div { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0 1.1rem; min-width: 0; }
@@ -746,15 +751,17 @@
 
     @media (max-width: 700px) {
       .t10-card { padding: 0.25rem 1rem; }
-      .t10-row { grid-template-columns: 1.2rem minmax(0, 1fr) 3.6rem; gap: 0.25rem 0.75rem; }
+      .t10-row { grid-template-columns: 1.1rem 52px minmax(0, 1fr) 3.6rem; gap: 0.25rem 0.7rem; }
       .t10-cols { display: none; }
-      .t10-logo { display: none; }
-      .t10-name { grid-column: 2; grid-row: 1 / 3; }
-      .t10-bar { grid-column: 2 / 4; grid-row: 3; margin-top: 0.35rem; }
+      .t10-logo { grid-column: 2; grid-row: 1 / 3; height: 32px; justify-content: center; }
+      .t10-logo img { max-width: 52px; max-height: 22px; }
+      .t10-logo img[src$="ANTA.svg"], .t10-logo img[src$="INS.png"] { max-height: 26px; }
+      .t10-name { grid-column: 3; grid-row: 1 / 3; padding-left: 0; }
+      .t10-bar { grid-column: 2 / 5; grid-row: 3; margin-top: 0.35rem; }
       .t10-rank { grid-row: 1 / 3; }
       .tier-donut { max-width: 170px; }
-      .t10-w { grid-column: 3; grid-row: 1; }
-      .t10-s { grid-column: 3; grid-row: 2; font-size: 0.8rem; text-align: right; }
+      .t10-w { grid-column: 4; grid-row: 1; }
+      .t10-s { grid-column: 4; grid-row: 2; font-size: 0.8rem; text-align: right; }
       .t10-s::before { content: "AI "; color: var(--c-ink-3); }
       .mkt-bar { height: 64px; }
       .mkt-bar > div { flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.1rem; padding: 0 0.85rem; }
@@ -1393,7 +1400,12 @@
           </div>
 
           <div class="col-right-row3">
-            <div class="sector-cell tiny sector-only">
+            <div class="sector-cell tiny sector-only"
+               data-company="PG&amp;E Corporation"
+               data-ticker="PCG"
+               data-sector="Utilities"
+               data-intro="PG&amp;E is the holding company for Pacific Gas and Electric, the regulated electricity and natural-gas utility serving more than 16 million people across Northern and Central California."
+               data-weight="0.50%" data-mgmt="9.6" data-sector-avg="9.0" data-ceo="Patti Poppe">
               <div class="cell-header">
                 <span class="sector-name">Utilities</span>
                 <span class="sector-pct">2%</span>
@@ -1401,7 +1413,12 @@
               <div class="tiny-logo"><img src="static/logos/PCG.svg" alt="PG&amp;E Corporation logo" onerror="this.parentNode.remove()"></div>
               <div class="tiny-name">PG&amp;E Corporation</div>
             </div>
-            <div class="sector-cell tiny sector-only">
+            <div class="sector-cell tiny sector-only"
+               data-company="Corteva, Inc."
+               data-ticker="CTVA"
+               data-sector="Materials"
+               data-intro="Corteva is a global agricultural science company focused on crop protection, after spinning off its seed business as Vylor in October 2026."
+               data-weight="0.57%" data-mgmt="9.6" data-sector-avg="8.5" data-ceo="Luke Kissam">
               <div class="cell-header">
                 <span class="sector-name">Materials</span>
                 <span class="sector-pct">2%</span>
@@ -1409,7 +1426,12 @@
               <div class="tiny-logo"><img src="static/logos/CTVA.svg" alt="Corteva, Inc. logo" onerror="this.parentNode.remove()"></div>
               <div class="tiny-name">Corteva, Inc.</div>
             </div>
-            <div class="sector-cell tiny sector-only">
+            <div class="sector-cell tiny sector-only"
+               data-company="Regency Centers Corporation"
+               data-ticker="REG"
+               data-sector="Real Estate"
+               data-intro="Regency Centers is an S&amp;P 500 REIT that owns, operates and develops grocery-anchored shopping centres in affluent suburban trade areas across the US."
+               data-weight="0.70%" data-mgmt="9.5" data-sector-avg="8.5" data-ceo="Lisa Palmer">
               <div class="cell-header">
                 <span class="sector-name">Real Estate</span>
                 <span class="sector-pct">2%</span>
@@ -1440,11 +1462,23 @@
         </dl>
       </div>
       <div class="ai2-block">
+        <div class="ai2-head"><h4 class="treemap-title">How AI<sup>2</sup> is built</h4></div>
+        <ol class="funnel" aria-label="From a universe of 3,500+ companies to 100+ positions">
+          <li class="fn-row fn-1"><div class="fn-in"><span class="fn-big">3,500+</span><span class="fn-lab">Universe</span><span class="fn-sub">US, China and Pre-IPO</span></div></li>
+          <li class="fn-row fn-2"><div class="fn-in"><span class="fn-big">~600</span><span class="fn-lab">AI Impact Classification</span><span class="fn-sub">Models · Infrastructure · Applications · Enablers · Adopters</span></div></li>
+          <li class="fn-row fn-3"><div class="fn-in"><span class="fn-big">BAM + FAM</span><span class="fn-lab">Board and Financial Assessment Models</span></div></li>
+          <li class="fn-row fn-4"><div class="fn-in"><span class="fn-big">AI Score</span><span class="fn-lab">Composite ranking</span></div></li>
+          <li class="fn-row fn-5"><div class="fn-in"><span class="fn-big">100+</span><span class="fn-lab">Positions</span></div></li>
+          <li class="fn-tip"><span>Portfolio</span></li>
+        </ol>
+      </div>
+
+      <div class="ai2-block">
         <div class="ai2-head"><h4 class="treemap-title">Top 10 holdings</h4></div>
         <div class="t10-card">
           <div class="t10-row t10-cols" aria-hidden="true"><span>#</span><span></span><span>Company</span><span></span><span>Weight</span><span>AI score</span></div>
           <ol class="t10">
-            <li class="t10-row">
+            <li class="t10-row" data-company="EverQuote, Inc." data-ticker="EVER" data-sector="AI Applications · United States" data-intro="EverQuote runs an online insurance marketplace that uses machine-learning bidding and matching to connect shoppers with auto, home and life insurance providers." data-weight="2.24%" data-ceo="Jayme Mendal" data-mgmt="9.0" data-sector-avg="8.4" data-score-label="AI Score" data-avg-label="Tier Avg">
               <span class="t10-rank">1</span>
               <span class="t10-logo"><img src="./static/logos/EVER.png" alt="" loading="lazy"></span>
               <span class="t10-name">EverQuote<small>EVER · US · Applications</small></span>
@@ -1452,7 +1486,7 @@
               <span class="t10-w">2.24%</span>
               <span class="t10-s">9.0</span>
             </li>
-            <li class="t10-row">
+            <li class="t10-row" data-company="UiPath, Inc." data-ticker="PATH" data-sector="AI Applications · United States" data-intro="UiPath builds an enterprise automation platform that combines software robots, AI agents and orchestration to automate business processes." data-weight="1.88%" data-ceo="Daniel Dines" data-mgmt="8.8" data-sector-avg="8.4" data-score-label="AI Score" data-avg-label="Tier Avg">
               <span class="t10-rank">2</span>
               <span class="t10-logo"><img src="./static/logos/PATH.svg" alt="" loading="lazy"></span>
               <span class="t10-name">UiPath<small>PATH · US · Applications</small></span>
@@ -1460,7 +1494,7 @@
               <span class="t10-w">1.88%</span>
               <span class="t10-s">8.8</span>
             </li>
-            <li class="t10-row">
+            <li class="t10-row" data-company="Duolingo, Inc." data-ticker="DUOL" data-sector="AI Applications · United States" data-intro="Duolingo is the world’s most downloaded language-learning app, using AI to personalise lessons and generate content at scale." data-weight="1.77%" data-ceo="Luis von Ahn" data-mgmt="8.8" data-sector-avg="8.4" data-score-label="AI Score" data-avg-label="Tier Avg">
               <span class="t10-rank">3</span>
               <span class="t10-logo"><img src="./static/logos/DUOL.svg" alt="" loading="lazy"></span>
               <span class="t10-name">Duolingo<small>DUOL · US · Applications</small></span>
@@ -1468,7 +1502,7 @@
               <span class="t10-w">1.77%</span>
               <span class="t10-s">8.8</span>
             </li>
-            <li class="t10-row">
+            <li class="t10-row" data-company="Arista Networks, Inc." data-ticker="ANET" data-sector="AI Infrastructure · United States" data-intro="Arista Networks supplies the high-speed Ethernet switching and routing used to connect large cloud and AI data-centre clusters." data-weight="1.74%" data-ceo="Jayshree Ullal" data-mgmt="8.8" data-sector-avg="8.3" data-score-label="AI Score" data-avg-label="Tier Avg">
               <span class="t10-rank">4</span>
               <span class="t10-logo"><img src="./static/logos/ANET.svg" alt="" loading="lazy"></span>
               <span class="t10-name">Arista Networks<small>ANET · US · Infrastructure</small></span>
@@ -1476,7 +1510,7 @@
               <span class="t10-w">1.74%</span>
               <span class="t10-s">8.8</span>
             </li>
-            <li class="t10-row">
+            <li class="t10-row" data-company="NetScout Systems, Inc." data-ticker="NTCT" data-sector="AI Enablers · United States" data-intro="NetScout provides network observability, service assurance and DDoS protection, analysing traffic for carriers and enterprises." data-weight="1.72%" data-ceo="Anil Singhal" data-mgmt="8.8" data-sector-avg="8.4" data-score-label="AI Score" data-avg-label="Tier Avg">
               <span class="t10-rank">5</span>
               <span class="t10-logo"><img src="./static/logos/NTCT.svg" alt="" loading="lazy"></span>
               <span class="t10-name">NetScout Systems<small>NTCT · US · Enablers</small></span>
@@ -1484,7 +1518,7 @@
               <span class="t10-w">1.72%</span>
               <span class="t10-s">8.8</span>
             </li>
-            <li class="t10-row">
+            <li class="t10-row" data-company="Micron Technology, Inc." data-ticker="MU" data-sector="AI Infrastructure · United States" data-intro="Micron makes DRAM, high-bandwidth memory and NAND storage, key components in AI servers and accelerators." data-weight="1.64%" data-ceo="Sanjay Mehrotra" data-mgmt="8.7" data-sector-avg="8.3" data-score-label="AI Score" data-avg-label="Tier Avg">
               <span class="t10-rank">6</span>
               <span class="t10-logo"><img src="./static/logos/MU.svg" alt="" loading="lazy"></span>
               <span class="t10-name">Micron Technology<small>MU · US · Infrastructure</small></span>
@@ -1492,7 +1526,7 @@
               <span class="t10-w">1.64%</span>
               <span class="t10-s">8.7</span>
             </li>
-            <li class="t10-row">
+            <li class="t10-row" data-company="Alphabet Inc." data-ticker="GOOGL" data-sector="AI Enablers · United States" data-intro="Alphabet is the parent of Google, with Search, YouTube and Google Cloud, and develops the Gemini models and its own TPU AI chips." data-weight="1.57%" data-ceo="Sundar Pichai" data-mgmt="8.7" data-sector-avg="8.4" data-score-label="AI Score" data-avg-label="Tier Avg">
               <span class="t10-rank">7</span>
               <span class="t10-logo"><img src="./static/logos/GOOGL.svg" alt="" loading="lazy"></span>
               <span class="t10-name">Alphabet<small>GOOGL · US · Enablers</small></span>
@@ -1500,7 +1534,7 @@
               <span class="t10-w">1.57%</span>
               <span class="t10-s">8.7</span>
             </li>
-            <li class="t10-row">
+            <li class="t10-row" data-company="Tencent Holdings Ltd." data-ticker="0700.HK" data-sector="AI Enablers · China" data-intro="Tencent operates WeChat, a large games portfolio and a cloud business, and develops its own Hunyuan AI models." data-weight="1.56%" data-ceo="Ma Huateng" data-mgmt="8.7" data-sector-avg="8.4" data-score-label="AI Score" data-avg-label="Tier Avg">
               <span class="t10-rank">8</span>
               <span class="t10-logo"><img src="./static/logos/TCEHY.png" alt="" loading="lazy"></span>
               <span class="t10-name">Tencent Holdings<small>0700.HK · China · Enablers</small></span>
@@ -1508,7 +1542,7 @@
               <span class="t10-w">1.56%</span>
               <span class="t10-s">8.7</span>
             </li>
-            <li class="t10-row">
+            <li class="t10-row" data-company="Insilico Medicine" data-ticker="3696.HK" data-sector="AI Applications · China" data-intro="Insilico Medicine is a clinical-stage biotech that uses generative AI to discover and design new drug candidates; listed in Hong Kong since December 2025." data-weight="1.54%" data-ceo="Alex Zhavoronkov" data-mgmt="8.7" data-sector-avg="8.4" data-score-label="AI Score" data-avg-label="Tier Avg">
               <span class="t10-rank">9</span>
               <span class="t10-logo"><img src="./static/logos/INS.png" alt="" loading="lazy"></span>
               <span class="t10-name">Insilico Medicine<small>3696.HK · China · Applications</small></span>
@@ -1516,7 +1550,7 @@
               <span class="t10-w">1.54%</span>
               <span class="t10-s">8.7</span>
             </li>
-            <li class="t10-row">
+            <li class="t10-row" data-company="ANTA Sports Products Ltd." data-ticker="2020.HK" data-sector="AI Adopters · China" data-intro="ANTA Sports is China’s largest sportswear group, owning ANTA plus the FILA and DESCENTE businesses in China, and is the largest shareholder of Amer Sports." data-weight="1.45%" data-ceo="Lai Shixian (Co-CEO)" data-mgmt="8.6" data-sector-avg="8.0" data-score-label="AI Score" data-avg-label="Tier Avg">
               <span class="t10-rank">10</span>
               <span class="t10-logo"><img src="./static/logos/ANTA.svg" alt="" loading="lazy"></span>
               <span class="t10-name">ANTA Sports<small>2020.HK · China · Adopters</small></span>
@@ -1542,18 +1576,6 @@
           <svg class="tier-donut" viewBox="0 0 140 140" role="img" aria-label="Applications 45.9%, Infrastructure 25.4%, Enablers 16.3%, Adopters 12.4%"><circle r="49" cx="70" cy="70" fill="none" stroke-width="22" stroke-dasharray="140.12 167.76" stroke-dashoffset="0.00" transform="rotate(-90 70 70)" style="stroke:var(--hl-deep)" /><circle r="49" cx="70" cy="70" fill="none" stroke-width="22" stroke-dasharray="77.00 230.88" stroke-dashoffset="-141.32" transform="rotate(-90 70 70)" style="stroke:var(--hl-mid)" /><circle r="49" cx="70" cy="70" fill="none" stroke-width="22" stroke-dasharray="48.98 258.89" stroke-dashoffset="-219.52" transform="rotate(-90 70 70)" style="stroke:var(--hl-soft)" /><circle r="49" cx="70" cy="70" fill="none" stroke-width="22" stroke-dasharray="36.98 270.90" stroke-dashoffset="-269.70" transform="rotate(-90 70 70)" style="stroke:var(--hl-pale)" /><text x="70" y="66" text-anchor="middle" class="tier-n">4</text><text x="70" y="84" text-anchor="middle" class="tier-l">AI tiers</text></svg>
           <ul class="tier-legend"><li><i style="background:var(--hl-deep)"></i><span>Applications</span><b>45.9%</b></li><li><i style="background:var(--hl-mid)"></i><span>Infrastructure</span><b>25.4%</b></li><li><i style="background:var(--hl-soft)"></i><span>Enablers</span><b>16.3%</b></li><li><i style="background:var(--hl-pale)"></i><span>Adopters</span><b>12.4%</b></li></ul>
         </div>
-      </div>
-
-      <div class="ai2-block">
-        <div class="ai2-head"><h4 class="treemap-title">How AI<sup>2</sup> is built</h4></div>
-        <ol class="funnel" aria-label="From a universe of 3,500+ companies to 100+ positions">
-          <li class="fn-row fn-1"><div class="fn-in"><span class="fn-big">3,500+</span><span class="fn-lab">Universe</span><span class="fn-sub">US, China and Pre-IPO</span></div></li>
-          <li class="fn-row fn-2"><div class="fn-in"><span class="fn-big">~600</span><span class="fn-lab">AI Impact Classification</span><span class="fn-sub">Models · Infrastructure · Applications · Enablers · Adopters</span></div></li>
-          <li class="fn-row fn-3"><div class="fn-in"><span class="fn-big">BAM + FAM</span><span class="fn-lab">Board and Financial Assessment Models</span></div></li>
-          <li class="fn-row fn-4"><div class="fn-in"><span class="fn-big">AI Score</span><span class="fn-lab">Composite ranking</span></div></li>
-          <li class="fn-row fn-5"><div class="fn-in"><span class="fn-big">100+</span><span class="fn-lab">Positions</span></div></li>
-          <li class="fn-tip"><span>Portfolio</span></li>
-        </ol>
       </div>
 
       <p class="product-note">Illustrative portfolio. Weights, allocations and AI scores are shown to explain the method and are not a recommendation or a record of actual holdings.</p>
@@ -1843,7 +1865,7 @@ document.querySelectorAll('.team-leader, .team-card').forEach(c => revealObserve
 /* ── Portfolio hover popup ── */
 (function () {
   const popup = document.getElementById('companyPopup');
-  const cells = document.querySelectorAll('.sector-cell[data-company]');
+  const cells = document.querySelectorAll('.sector-cell[data-company], .t10-row[data-company]');
   if (!popup || !cells.length) return;
 
   let mouseX = 0;
